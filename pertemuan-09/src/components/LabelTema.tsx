@@ -7,6 +7,6 @@ import { useTema } from "../context/TemaContext"
 
 // Lihat SOAL.md untuk kontrak lengkap.
 export function LabelTema() {
-  const { tema, gantiTema } = useTema();
+  const { tema } = useTema();
   return <p>Tema saat ini: {tema}</p>
 }

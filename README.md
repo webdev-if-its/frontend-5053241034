@@ -60,3 +60,7 @@ cleanup wajib dilakukan karena efek yang memasang timer atau listener akan terus
 ## Refleksi Pertemuan 9
 
 Memisahkan fungsi API dari komponen membuat kode lebih rapi, mudah diuji, dan mudah digunakan kembali. fetch tidak otomatis melempar error untuk respons HTTP 404 atau 500 karena respons tersebut tetap dianggap berhasil diterima. Oleh karena itu, kita perlu memeriksa res.ok dan melempar error secara manual jika respons gagal.
+
+## Refleksi Pertemuan 10
+
+context dipakai ketika props dari suatu komponen diturunkan lebih dari 2 turunan (kurang lebih 1-2). sedangkan jika hanya props hanya diturunkan sekitar 1-2 turunan saja maka masih bisa menggunakan cara props seperti biasa. dua komponen yang sama-sama memanggil useFetch masing-masing memiliki state yang berbeda. useFetch hanya menyediakan alur/logika yang berisi beberapa useState, sedangkan untuk state2 yang menyimpan data tersebut tetap terbuat baru untuk setiap komponen yang memanggil. 
