@@ -3,7 +3,23 @@
 // `daftarProduk` (dari '../data'), lalu render:
 // - kalau ketemu: teks "Produk #{id}" dan <h1>{nama produk}</h1>,
 // - kalau tidak ketemu (id tidak ada / bukan angka): "Produk tidak ditemukan".
+
+import { useParams } from "react-router-dom"
+import { daftarProduk } from "../data"
+
 // Lihat SOAL.md untuk kontrak lengkap.
-export function DetailProduk(props: any) {
-  return <p>TODO</p>
+export function DetailProduk() {
+  const {id} = useParams()
+  const produk = daftarProduk.find((p) => p.id === Number(id))
+
+  if (!produk) {
+    return <p>Produk tidak ditemukan</p>
+  }
+
+  return (
+    <div>
+      <p>Produk #{produk.id}</p>
+      <h1>{produk.nama}</h1>
+    </div>
+  )
 }
