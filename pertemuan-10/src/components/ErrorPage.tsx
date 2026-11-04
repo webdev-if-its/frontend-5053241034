@@ -4,7 +4,25 @@
 //   <h1>404 — Halaman tidak ditemukan</h1>,
 // - selain itu: render <h1>Terjadi kesalahan</h1>.
 // Sertakan juga <Link to="/">Kembali ke beranda</Link>.
+
+import { isRouteErrorResponse, Link, useRouteError } from "react-router-dom"
+
 // Lihat SOAL.md untuk kontrak lengkap.
-export function ErrorPage(props: any) {
-  return <p>TODO</p>
+export function ErrorPage() {
+  const err = useRouteError()
+  if (isRouteErrorResponse(err) && err.status==404) {
+    return (
+      <div>
+        <h1>404 — Halaman tidak ditemukan</h1>
+        <Link to={"/"}>Kembali ke beranda</Link>
+      </div>
+    )
+  }
+
+  return (
+    <div>
+      <h1>Terjadi kesalahan</h1>
+      <Link to={"/"}>Kembali ke beranda</Link>
+    </div>
+  )
 }

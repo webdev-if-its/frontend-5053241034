@@ -24,17 +24,33 @@ import { DashboardLayout } from "./components/DashboardLayout"
 import { Ringkasan } from "./pages/Ringkasan"
 import { DaftarPengguna } from "./pages/DaftarPengguna"
 import { DetailPengguna } from "./pages/DetailPengguna"
+import { RootLayout } from "./components/RootLayout"
+import { ErrorPage } from "./components/ErrorPage"
 
 // Beri tipe RouteObject (impor dari 'react-router-dom') — lihat SOAL.md.
+// export const routes: RouteObject[] = [
+//     {path: '/', element: <RootLayout />, errorElement: <ErrorPage/>},
+//     {path: '/tentang', element: <Tentang />},
+//     {path: '/produk', element: <DaftarProduk />},
+//     {path: '/produk/:id', element: <DetailProduk />}
+// ]
+
 export const routes: RouteObject[] = [
-    {path: '/', element: <Beranda />},
-    {path: '/tentang', element: <Tentang />},
-    {path: '/produk', element: <DaftarProduk />},
-    {path: '/produk/:id', element: <DetailProduk />}
+    {
+        path: "/",
+        element: <RootLayout/>,
+        errorElement: <ErrorPage/>,
+        children: [
+            {index: true, element: <Beranda/>},
+            {path: '/tentang', element: <Tentang />},
+            {path: '/produk', element: <DaftarProduk />},
+            {path: '/produk/:id', element: <DetailProduk />}
+        ]
+    }
 ]
 
 export const dashboardRoute: RouteObject = { 
-    path: '/dashboard', 
+    path: "/dashboard", 
     element: <DashboardLayout/>, 
     children: [
         { 
@@ -48,4 +64,6 @@ export const dashboardRoute: RouteObject = {
         {
             path: "pengguna/:id",
             element: <DetailPengguna />
-        }]}
+        }
+    ]
+}
