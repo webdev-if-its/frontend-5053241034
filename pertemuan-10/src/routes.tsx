@@ -14,7 +14,15 @@
 //    <DashboardLayout /> dan children (Level 7-8). Diekspor terpisah supaya
 //    bisa dites sendiri dan dipakai ulang di `routes`.
 //
+
+import type { RouteObject } from "react-router-dom"
+import { Beranda } from "./pages/Beranda"
+import { Tentang } from "./pages/Tentang"
+
 // Beri tipe RouteObject (impor dari 'react-router-dom') — lihat SOAL.md.
-export const routes: any = []
+export const routes: RouteObject[] = [
+    {path: '/', element: <Beranda />},
+    {path: '/tentang', element: <Tentang />}
+]
 
 export const dashboardRoute: any = { path: '/dashboard' }
