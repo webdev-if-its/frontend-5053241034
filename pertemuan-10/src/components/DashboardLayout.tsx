@@ -4,7 +4,18 @@
 //   dan "Pengguna" (ke "/dashboard/pengguna"),
 // - <Outlet /> (dari 'react-router-dom') sebagai tempat halaman anak tampil.
 // Bagian nav harus TETAP saat berpindah antar halaman anak.
+
+import { NavLink, Outlet } from "react-router-dom";
+
 // Lihat SOAL.md untuk kontrak lengkap.
-export function DashboardLayout(props: any) {
-  return <p>TODO</p>
+export function DashboardLayout() {
+  return <nav>
+    <NavLink to={"/dashboard"} end>
+      Ringkasan
+    </NavLink>
+    <NavLink to={"/dashboard/pengguna"}>
+      Pengguna
+    </NavLink>
+    <Outlet />
+  </nav>
 }
