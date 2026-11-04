@@ -23,6 +23,7 @@ import { DetailProduk } from "./pages/DetailProduk"
 import { DashboardLayout } from "./components/DashboardLayout"
 import { Ringkasan } from "./pages/Ringkasan"
 import { DaftarPengguna } from "./pages/DaftarPengguna"
+import { DetailPengguna } from "./pages/DetailPengguna"
 
 // Beri tipe RouteObject (impor dari 'react-router-dom') — lihat SOAL.md.
 export const routes: RouteObject[] = [
@@ -43,4 +44,8 @@ export const dashboardRoute: RouteObject = {
         {
             path: "pengguna",
             element: <DaftarPengguna />
+        },
+        {
+            path: "pengguna/:id",
+            element: <DetailPengguna />
         }]}
