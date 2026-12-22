@@ -6,11 +6,40 @@
 // - useAuth(): custom hook pembungkus useContext yang mengembalikan
 //   { user, login, logout } dan MELEMPAR Error yang pesannya menyebut
 //   "AuthProvider" kalau dipakai di luar AuthProvider.
-// Lihat SOAL.md untuk tanda tangan tipe lengkapnya.
-export function AuthProvider(props: any) {
-  return <>{props.children}</>
+
+import { createContext, useContext, useState, type ReactNode } from "react"
+
+type AuthContextValue = {
+  user: string | null
+  login: (nama: string) => void
+  logout: () => void
 }
 
-export function useAuth(): any {
-  throw new Error('TODO')
+const AuthContext = createContext<AuthContextValue | null>(null)
+
+// Lihat SOAL.md untuk tanda tangan tipe lengkapnya.
+export function AuthProvider({ children }: { children: ReactNode }) {
+  const [user, setUser] = useState<string | null>(null)
+
+  const login = (nama: string) => {
+    setUser(nama)
+  }
+
+  const logout = () => {
+    setUser(null)
+  }
+
+  return (
+    <AuthContext.Provider value={{ user, login, logout }}>
+      {children}
+    </AuthContext.Provider>
+  )
+}
+
+export function useAuth(): AuthContextValue {
+  const context = useContext(AuthContext)
+  if (!context) {
+    throw new Error("useAuth harus digunakan di dalam AuthProvider")
+  }
+  return context
 }

@@ -26,6 +26,8 @@ import { DaftarPengguna } from "./pages/DaftarPengguna"
 import { DetailPengguna } from "./pages/DetailPengguna"
 import { RootLayout } from "./components/RootLayout"
 import { ErrorPage } from "./components/ErrorPage"
+import { HalamanLogin } from "./pages/HalamanLogin"
+import { ProtectedRoute } from "./components/ProtectedRoute"
 
 // Beri tipe RouteObject (impor dari 'react-router-dom') — lihat SOAL.md.
 // export const routes: RouteObject[] = [
@@ -34,20 +36,6 @@ import { ErrorPage } from "./components/ErrorPage"
 //     {path: '/produk', element: <DaftarProduk />},
 //     {path: '/produk/:id', element: <DetailProduk />}
 // ]
-
-export const routes: RouteObject[] = [
-    {
-        path: "/",
-        element: <RootLayout/>,
-        errorElement: <ErrorPage/>,
-        children: [
-            {index: true, element: <Beranda/>},
-            {path: '/tentang', element: <Tentang />},
-            {path: '/produk', element: <DaftarProduk />},
-            {path: '/produk/:id', element: <DetailProduk />}
-        ]
-    }
-]
 
 export const dashboardRoute: RouteObject = { 
     path: "/dashboard", 
@@ -67,3 +55,22 @@ export const dashboardRoute: RouteObject = {
         }
     ]
 }
+
+export const routes: RouteObject[] = [
+    {
+        path: "/",
+        element: <RootLayout/>,
+        errorElement: <ErrorPage/>,
+        children: [
+            {index: true, element: <Beranda/>},
+            {path: '/tentang', element: <Tentang />},
+            {path: '/produk', element: <DaftarProduk />},
+            {path: '/produk/:id', element: <DetailProduk />},
+            {path: 'login', element: <HalamanLogin />},
+            {
+                element: <ProtectedRoute />,
+                children: [dashboardRoute]
+            }
+        ]
+    }
+]

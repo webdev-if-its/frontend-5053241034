@@ -63,4 +63,8 @@ Memisahkan fungsi API dari komponen membuat kode lebih rapi, mudah diuji, dan mu
 
 ## Refleksi Pertemuan 10
 
-context dipakai ketika props dari suatu komponen diturunkan lebih dari 2 turunan (kurang lebih 1-2). sedangkan jika hanya props hanya diturunkan sekitar 1-2 turunan saja maka masih bisa menggunakan cara props seperti biasa. dua komponen yang sama-sama memanggil useFetch masing-masing memiliki state yang berbeda. useFetch hanya menyediakan alur/logika yang berisi beberapa useState, sedangkan untuk state2 yang menyimpan data tersebut tetap terbuat baru untuk setiap komponen yang memanggil. 
+context dipakai ketika props dari suatu komponen diturunkan lebih dari 2 turunan (kurang lebih 1-2). sedangkan jika hanya props hanya diturunkan sekitar 1-2 turunan saja maka masih bisa menggunakan cara props seperti biasa. dua komponen yang sama-sama memanggil useFetch masing-masing memiliki state yang berbeda. useFetch hanya menyediakan alur/logika yang berisi beberapa useState, sedangkan untuk state2 yang menyimpan data tersebut tetap terbuat baru untuk setiap komponen yang memanggil.
+
+## Refleksi Pertemuan 11
+
+`<Navigate />` adalah komponen deklaratif yang dipakai langsung di dalam JSX saat proses render (misalnya di `ProtectedRoute` untuk mengalihkan pengguna yang belum login), sedangkan `useNavigate()` adalah hook imperatif yang mengembalikan fungsi untuk berpindah halaman secara programatik di dalam event handler atau efek (misalnya setelah submit form login). Protected route di frontend saja tidak cukup untuk mengamankan data karena seluruh kode dan state frontend berjalan di browser pengguna sehingga mudah dimodifikasi atau dilewati (misalnya dengan mengakses endpoint API secara langsung), sehingga validasi autentikasi dan otorisasi tetap wajib dilakukan di sisi backend.
